@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-source "https://rubygems.org"
+source 'https://rubygems.org'
 
-ruby "4.0.0"
+ruby '3.3.1'
 
-gem "rspec", "~> 3.13"
+gem 'rspec', '~> 3.13'

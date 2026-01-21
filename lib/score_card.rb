@@ -26,8 +26,45 @@ class ScoreCard
   #   A strike or spare in the 10th frame unlocks a bonus roll, but scores 10 only.
 
   def self.full_score(score_card)
-    total_score = -1 # TODO: implement logic
+    frames = score_card.split
+    previous_roll = 0
+    previous_frame = 0
 
-    return total_score
+    frames.reverse.reduce do |acc, frame|
+      rolls = frame.split(//)
+      roll_one = rolls.first
+      roll_two = roll_one == 'X' ? nil : rolls.last
+
+      if roll_one == 'X'
+        # remember to handle final frame
+        previous_frame = [10 + previous_frame, 30].max
+        previous_roll = 10
+        return previous_frame + acc
+      end
+
+      if roll_two == '/'
+        current_frame = 10 + previous_roll
+        previous_roll = roll_one
+        return current_frame + acc
+      end
+
+      roll_one_int = parse_roll(roll_one)
+      roll_two_int = parse_roll(roll_two)
+      frame_total = roll_one_int + roll_two_int + acc
+
+      previous_roll = roll_one_int
+      previous_frame = frame_total
+
+      frame_total
+    end
+
+    total_score
+  end
+
+  def self.parse_roll(roll)
+    p roll
+    return 0 if roll == '-'
+
+    roll.to_i
   end
 end
